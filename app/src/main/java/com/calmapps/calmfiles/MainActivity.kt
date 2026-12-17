@@ -32,6 +32,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.calmapps.calmfiles.ui.BrowserScreen
 import com.calmapps.calmfiles.ui.StoragePermissionScreen
+import com.calmapps.calmfiles.ui.systemTypography
 import com.mudita.mmd.ThemeMMD
 import java.io.File
 
@@ -45,7 +46,7 @@ class MainActivity : ComponentActivity() {
                 ?: listOf(intent.type ?: "*/*")
         } else null
         setContent {
-            ThemeMMD {
+            ThemeMMD(typography = systemTypography) {
                 MonoFilesApp(
                     pickFilters = pickFilters,
                     onPick = if (picking) ::finishWithPickedFile else null,
